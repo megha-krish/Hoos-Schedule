@@ -1,0 +1,1 @@
+{"id": "toy1", "split": "dev", "courses": ["DEMO 101", "DEMO 202", "DEMO 303"], "request": "No 8 AMs and keep Friday free of anything after 1 PM.", "gold": {"rules": [{"type": "earliest_start", "time": "09:00"}, {"type": "latest_end", "time": "13:00", "days": "F"}]}}
