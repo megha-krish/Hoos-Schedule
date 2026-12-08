@@ -1,0 +1,74 @@
+course,section,days,start,end,building,prof
+CS 1110,001,MWF,12:00,12:50,Clark Hall,Arohi Khargonkar
+CS 1110,002,MWF,13:00,13:50,Clark Hall,Arohi Khargonkar
+CS 1110 Lab,100,R,11:00,12:15,Olsson Hall,Arohi Khargonkar
+CS 1110 Lab,101,R,12:30,13:45,Olsson Hall,Arohi Khargonkar
+CS 1110 Lab,102,R,14:00,15:15,Olsson Hall,Arohi Khargonkar
+CS 1110 Lab,103,R,15:30,16:45,Olsson Hall,Arohi Khargonkar
+CS 2100,001,MWF,13:00,13:50,Rice Hall,Briana Morrison
+CS 2100,002,MWF,14:00,14:50,Rice Hall,Briana Morrison
+CS 2100 Lab,101,M,15:30,17:15,Olsson Hall,Briana Morrison
+CS 2100 Lab,102,M,17:30,19:15,Olsson Hall,Briana Morrison
+CS 2100 Lab,103,M,19:30,21:15,Olsson Hall,Briana Morrison
+CS 2120,001,MWF,10:00,10:50,Mechanical Engineering Building,Sarah Elder
+CS 2130,001,MWF,12:00,12:50,Olsson Hall,Alenkruth Krishnan Murali
+CS 2130,002,MWF,11:00,11:50,Olsson Hall,Xinyao Yi
+CS 2130 Lab,101,T,11:00,12:15,Olsson Hall,Xinyao Yi
+CS 2130 Lab,102,T,12:30,13:45,Olsson Hall,Xinyao Yi
+CS 2130 Lab,103,T,14:00,15:15,Olsson Hall,Xinyao Yi
+CS 2130 Lab,104,T,15:30,16:45,Olsson Hall,Xinyao Yi
+CS 3100,001,TR,11:00,12:15,Olsson Hall,Robbie Hott
+CS 3100,002,TR,09:30,10:45,Olsson Hall,Aaron Bloomfield
+CS 3120,001,TR,14:00,15:15,Rice Hall,Wei-Kai Lin
+CS 3120,002,TR,09:30,10:45,Rice Hall,Mark Floryan
+CS 3130,001,TR,11:00,12:15,Rice Hall,Charles Reiss
+CS 3130,002,TR,12:30,13:45,Rice Hall,Charles Reiss
+CS 3130 Lab,101,W,15:30,16:45,Olsson Hall,Charles Reiss
+CS 3130 Lab,102,W,17:00,18:15,Rice Hall,Charles Reiss
+CS 3130 Lab,103,W,18:30,19:45,Olsson Hall,Charles Reiss
+CS 3140,001,TR,12:30,13:45,Thornton Hall,Derrick Stone
+CS 3140,002,TR,14:00,15:15,Thornton Hall,Derrick Stone
+CS 4710,001,MW,15:30,16:45,Olsson Hall,Zhe Zeng
+CS 4710,002,TR,11:00,12:15,Olsson Hall,Yen-Ling Kuo
+CS 4771,001,MWF,11:00,11:50,Olsson Hall,Chen-Yu Wei
+CS 4774,001,TR,12:30,13:45,Olsson Hall,Rich Nguyen
+CS 4774,002,TR,15:30,16:45,Rice Hall,Hadi Daneshmand
+EVSC 3020,100,TR,14:00,15:15,John W. Warner Hall,Mirella Shaban
+EVSC 3020 Lab,101,M,17:00,21:00,New Cabell Hall,Mirella Shaban
+EVSC 3020 Lab,102,R,17:00,21:00,Mechanical Engineering Building,Mirella Shaban
+MDST 2000,100,MW,08:00,08:50,Wilson Hall,Olivia Stowell
+MDST 2000 Discussion,101,W,12:00,12:50,New Cabell Hall,Alina Freeman
+MDST 2000 Discussion,102,T,11:00,11:50,Shannon House,Alina Freeman
+MDST 2000 Discussion,103,W,13:00,13:50,New Cabell Hall,Alina Freeman
+MDST 2000 Discussion,104,W,11:00,11:50,Bryan Hall,Jake Green
+MDST 2000 Discussion,105,W,12:00,12:50,Wilson Hall,Jake Green
+MDST 2000 Discussion,106,W,13:00,13:50,Wilson Hall,Jake Green
+MDST 2000 Discussion,107,W,12:00,12:50,New Cabell Hall,Sibylle Marin
+MDST 2000 Discussion,108,W,13:00,13:50,New Cabell Hall,Sibylle Marin
+MDST 2000 Discussion,109,R,12:00,12:50,Shannon House,Sibylle Marin
+MDST 2000 Discussion,110,W,12:00,12:50,New Cabell Hall,Sheilla Addison
+MDST 2000 Discussion,111,W,13:00,13:50,New Cabell Hall,Sheilla Addison
+MDST 2000 Discussion,112,F,10:00,10:50,Bryan Hall,Sheilla Addison
+MDST 2000 Discussion,113,W,11:00,11:50,Bryan Hall,Weilin Zhu
+MDST 2000 Discussion,114,W,12:00,12:50,Bryan Hall,Weilin Zhu
+MDST 2000 Discussion,115,F,13:00,13:50,Bryan Hall,Weilin Zhu
+PSYC 2700,001,MW,14:00,15:15,Gilmer Hall,Zoe Robertson
+PSYC 2700,002,TR,09:30,10:45,Gilmer Hall,Zoe Robertson
+CS 3205,001,TR,14:00,15:15,Rice Hall,Panagiotis Apostolellis
+CS 3240,001,MWF,11:00,11:50,Mechanical Engineering Building,Sarah Elder
+CS 3250,001,TR,11:00,12:15,Thornton Hall,Upsorn Praphamontripong
+CS 3710,001,TR,09:30,10:45,Olsson Hall,Angela Orebaugh
+CS 4457,001,MWF,09:00,09:50,Olsson Hall,Hyojoon Kim
+CS 4501 Internet of Things,001,TR,14:00,15:15,Olsson Hall,Kun Qian
+CS 4501 Advanced Algorithms and Implementations,002,TR,11:00,12:15,Olsson Hall,Mark Floryan
+CS 4501 AI & Humanity,003,TR,14:00,15:15,Thornton Hall,David Evans
+CS 4501 Digital Wellbeing,004,TR,11:00,12:15,Rice Hall,Angela Orebaugh
+CS 4501 TBD,005,TR,14:00,15:15,Mechanical Engineering Building,Kevin Sullivan
+CS 4501 Specification Engineering,006,MW,15:30,16:45,Olsson Hall,Matthew Dwyer
+CS 4501 Workshop AI Agents,007,MWF,13:00,13:50,Rice Hall,Henry Kautz
+CS 4501 Environmental Intelligence,008,TR,14:00,15:15,Thornton Hall,Rich Nguyen
+CS 4501 Computer Vision,009,MW,15:30,16:45,Mechanical Engineering Building,Zezhou Cheng
+CS 4501 Human-Robot Interaction,011,MW,09:30,10:45,Olsson Hall,Tariq Iqbal
+CS 4501 Hardware Security,012,MW,14:00,15:15,Rice Hall,Ashish Venkat; Saket Upadhyay
+CS 4630,001,MW,15:30,16:45,Olsson Hall,Jack Davidson
+CS 4750,001,MW,14:00,15:15,Olsson Hall,Upsorn Praphamontripong
