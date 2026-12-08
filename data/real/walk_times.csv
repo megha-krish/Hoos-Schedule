@@ -1,0 +1,11 @@
+from,to,minutes
+Clark Hall,Olsson Hall,7.5
+Clark Hall,Rice Hall,6.0
+Clark Hall,Mechanical Engineering Building,4.5
+Clark Hall,Thornton Hall,4.6
+Olsson Hall,Rice Hall,3.7
+Olsson Hall,Mechanical Engineering Building,2.9
+Olsson Hall,Thornton Hall,4.8
+Rice Hall,Mechanical Engineering Building,3.4
+Rice Hall,Thornton Hall,5.3
+Mechanical Engineering Building,Thornton Hall,1.9
