@@ -27,7 +27,7 @@ def explain(domains, rules, walk, llm=None):
     if not core:
         text = "These courses cannot be taken together, even with no preferences."
     else:
-        text = "No schedule can satisfy all of these together: " + "; ".join(map(describe, core)) + "."
+        text = "These preferences cannot all be met together: " + "; ".join(map(describe, core)) + "."
         fixes = []
         for rule in core:
             rest = list(rules)
@@ -35,12 +35,13 @@ def explain(domains, rules, walk, llm=None):
             if solve(domains, rest, walk, limit=1):
                 fixes.append(describe(rule))
         if len(core) == 1 and fixes:
-            text = f"No schedule exists with this rule: {describe(core[0])}. Relaxing it gives a schedule."
+            text = (f"No schedule fits this preference: {describe(core[0])}. "
+                    "Try changing or removing it, and we can build a schedule.")
         elif fixes:
-            text += " Dropping any one of these gives a schedule: " + "; ".join(fixes) + "."
+            text += " Removing any one of these would let us build a schedule: " + "; ".join(fixes) + "."
         else:
-            text += " There is more than one conflict, so dropping a single rule is not enough."
-    if llm:
-        text = llm("Rewrite this for a student in two friendly sentences. Do not add or remove "
+            text += " There is more than one clash, so removing just one preference is not enough."
+        if llm:
+            text = llm("Rewrite this for a student in two friendly sentences. Do not add or remove "
                    "any rule, time or fact.\n\n" + text).strip()
-    return {"core": core, "text": text}
+        return {"core": core, "text": text}

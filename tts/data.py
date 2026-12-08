@@ -30,6 +30,7 @@ class Section:
     course: str
     section: str
     meetings: tuple
+    prof: str = ""
 
     def __str__(self):
         parts = [f"{m.day} {fmt(m.start)}-{fmt(m.end)} {m.building}" for m in self.meetings]
@@ -38,7 +39,7 @@ class Section:
 
 def load_sections(path):
     """CSV columns: course,section,days,start,end,building (repeat rows for extra meetings)."""
-    grouped = {}
+    grouped, profs = {}, {}
     with open(path, newline="") as f:
         for row in csv.DictReader(f):
             key = (row["course"].strip(), row["section"].strip())
@@ -46,11 +47,12 @@ def load_sections(path):
             days = row["days"].strip().upper()
             if end <= start or not days or any(d not in DAYS for d in days):
                 raise ValueError(f"bad row: {row}")
+            profs[key] = (row.get("prof") or "").strip() or profs.get(key, "")
             grouped.setdefault(key, []).extend(
                 Meeting(d, start, end, row["building"].strip()) for d in days)
     courses = {}
     for (course, sec), meetings in grouped.items():
-        courses.setdefault(course, []).append(Section(course, sec, tuple(meetings)))
+        courses.setdefault(course, []).append(Section(course, sec, tuple(meetings), profs[(course, sec)]))
     return courses
 
 
