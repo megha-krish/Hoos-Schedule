@@ -1,0 +1,110 @@
+[
+ {
+  "id": "toy1",
+  "request": "No 8 AMs and keep Friday free of anything after 1 PM.",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "13:00",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "13:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "error"
+  }
+ },
+ {
+  "id": "toy2",
+  "request": "Fridays off, done by 11 AM.",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    },
+    {
+     "type": "latest_end",
+     "time": "11:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     },
+     {
+      "type": "latest_end",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     },
+     {
+      "type": "latest_end",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "correct_infeasible",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ }
+]

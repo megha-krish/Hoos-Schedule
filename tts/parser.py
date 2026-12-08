@@ -18,6 +18,9 @@ Soft preferences (wishes, not requirements): "fewer_gaps", "later_start", "earli
 Fixed meanings: "no 8 AMs" or "nothing early" = earliest_start 09:00.
 "keep lunch free" = blocked_time 12:00 to 13:00. Do not invent rules the student did not ask for.
 
+"leave early" or "done early" = latest_end 14:00. If the student names a time, use that time.
+Add a soft preference only for wishes not already covered by a hard rule.
+
 Examples:
 Request: No 8 AMs please, and I'd love not to have big gaps.
 {"rules": [{"type": "earliest_start", "time": "09:00"}], "preferences": ["fewer_gaps"]}
