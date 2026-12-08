@@ -1,4 +1,4 @@
-# Talk-to-Schedule
+# Hoos Schedule
 
 Python 3.10+. The core needs no packages (`pytest` for tests, `osmnx` only for walking times).
 
