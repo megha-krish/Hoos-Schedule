@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk-to-Schedule</title>
+<style>
+:root{--navy:#232d4b;--orange:#e57200;--line:#e3e5ec;--muted:#667}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--navy);background:#f7f7fa}
+header{background:var(--navy);color:#fff;padding:14px 24px;border-bottom:4px solid var(--orange)}
+header h1{margin:0;font-size:20px}
+#demo{font-size:13px;opacity:.85}
+main{display:grid;grid-template-columns:320px 1fr;gap:20px;padding:20px;max-width:1200px;margin:auto}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;margin:3px 0}
+textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
+button{margin-top:10px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--orange);color:#fff;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.6}
+.chip{display:inline-block;background:#eef0f7;border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:13px}
+.alert{border-left:4px solid var(--orange);background:#fff5ea;padding:12px;border-radius:6px}
+#grid{display:grid;grid-template-columns:48px repeat(5,1fr);margin-top:10px;padding:8px 0;overflow-x:auto}
+.head{text-align:center;font-weight:600;padding-bottom:6px}
+.col{position:relative;border-left:1px solid var(--line)}
+.hour{position:absolute;right:6px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
+.cls{position:absolute;left:3px;right:3px;background:var(--navy);color:#fff;border-radius:6px;padding:3px 6px;font-size:12px;overflow:hidden}
+#walks li{margin:2px 0}
+h2{font-size:15px;margin:0 0 8px}
+</style></head><body>
+<header><h1>Talk-to-Schedule</h1><div id="demo"></div></header>
+<main>
+  <section class="card">
+    <h2>Courses</h2><div id="courses"></div>
+    <h2 style="margin-top:14px">What do you want?</h2>
+    <textarea id="request" placeholder="No 8 AMs, done by 2 PM on Fridays, at most 10 minutes of walking"></textarea>
+    <button id="go">Build my schedule</button>
+  </section>
+  <section class="card" id="result">Pick your courses, describe your week, and press the button.</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const time = m => `${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,"0")}`;
+const DAY = ["Mon","Tue","Wed","Thu","Fri"], PX = 1;
+
+fetch("/api/courses").then(r => r.json()).then(d => {
+  if (d.demo) $("demo").textContent = "Demo data: made-up courses and buildings";
+  for (const c of d.courses) {
+    const label = el("label"), box = el("input");
+    box.type = "checkbox"; box.value = c;
+    label.append(box, " " + c); $("courses").append(label);
+  }
+});
+
+$("go").onclick = async () => {
+  $("go").disabled = true; $("result").textContent = "Working...";
+  try {
+    const courses = [...document.querySelectorAll("#courses input:checked")].map(b => b.value);
+    const r = await fetch("/api/plan", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({courses, request: $("request").value})});
+    show(await r.json());
+  } catch (e) { $("result").textContent = "Could not reach the server."; }
+  $("go").disabled = false;
+};
+
+function show(d) {
+  const out = $("result"); out.textContent = "";
+  if (d.error) return out.append(el("div", d.error, "alert"));
+  out.append(el("h2", "What I understood"));
+  const chips = [...d.understood, ...d.preferences.map(p => "prefer: " + p)];
+  (chips.length ? chips : ["no rules found"]).forEach(t => out.append(el("span", t, "chip")));
+  out.append(el("div", "Parser: " + d.parser, "chip"));
+  if (d.conflict) return out.append(el("div", d.conflict, "alert"));
+
+  const lo = Math.floor(Math.min(...d.meetings.map(m => m.start))/60)*60;
+  const hi = Math.ceil(Math.max(...d.meetings.map(m => m.end))/60)*60;
+  const grid = el("div"); grid.id = "grid";
+  grid.append(el("div"), ...DAY.map(n => el("div", n, "head")));
+  const cols = [-1,0,1,2,3,4].map(i => { const c = el("div", "", i < 0 ? "" : "col");
+    c.style.position = "relative"; c.style.height = (hi-lo)*PX + "px"; grid.append(c); return c; });
+  for (let t = lo; t <= hi; t += 60) { const h = el("div", time(t), "hour"); h.style.top = (t-lo)*PX+"px"; cols[0].append(h); }
+  for (const m of d.meetings) {
+    const b = el("div", "", "cls");
+    b.style.top = (m.start-lo)*PX+"px"; b.style.height = (m.end-m.start)*PX+"px";
+    b.append(el("b", m.course + " " + m.section), el("div", `${time(m.start)}-${time(m.end)} · ${m.building}`));
+    b.title = b.textContent; cols[m.day+1].append(b);
+  }
+  out.append(grid);
+
+  const list = el("ul"); list.id = "walks";
+  d.meetings.forEach((m, i) => {
+    if (m.walk > 0) list.append(el("li",
+      `${DAY[m.day]}: ${d.meetings[i-1].building} to ${m.building}, ${m.walk} min walk (${m.gap} min free)`));
+  });
+  if (list.children.length) out.append(el("h2", "Walks between classes"), list);
+}
+</script></body></html>
