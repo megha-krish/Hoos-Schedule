@@ -45,6 +45,7 @@ li{margin:3px 0;font-size:13px}
     <label><input type="checkbox" class="pref" value="fewer_gaps"> fewer gaps</label>
     <label><input type="checkbox" class="pref" value="later_start"> later start</label>
     <label><input type="checkbox" class="pref" value="earlier_finish"> earlier finish</label>
+    <label><input type="checkbox" id="emptyOk"> This request has no rules (answer key is empty)</label>
     <pre id="preview"></pre>
     <button class="primary" id="save">Save request</button>
     <div id="msg"></div></div>
@@ -79,7 +80,7 @@ function stats() {
   const s = INFO[split()]; $("where").textContent = "Saving to data/real/" + INFO.files[split()];
   $("stats").textContent = `${s.count} saved · ${s.feasible} possible · ${s.impossible} impossible`;
   $("recent").textContent = "";
-  for (const r of s.recent) $("recent").append(el("li", `${r.id} ${r.feasible === false ? "(impossible) " : ""}${r.request}`));
+  for (const r of s.recent) $("recent").append(el("li", `${r.id} ${r.feasible === false ? "(impossible) " : ""}${r.request} → ${r.rules}`));
 }
 document.querySelectorAll('input[name=split]').forEach(r => r.onchange = stats);
 
@@ -114,7 +115,8 @@ function payload() {
   return {split: split(), request: $("request").value,
     courses: [...document.querySelectorAll("#courses input:checked")].map(b => b.value),
     rules: [...document.querySelectorAll(".rule")].map(r => r.get()),
-    preferences: [...document.querySelectorAll(".pref:checked")].map(b => b.value)};
+    preferences: [...document.querySelectorAll(".pref:checked")].map(b => b.value),
+    empty_ok: $("emptyOk").checked};
 }
 function preview() { const p = payload(); $("preview").textContent = JSON.stringify({rules: p.rules, preferences: p.preferences}, null, 1); }
 document.addEventListener("change", preview); document.addEventListener("input", preview);
@@ -125,7 +127,7 @@ $("save").onclick = async () => {
   if (out.error) return $("msg").append(el("div", out.error, "alert"));
   INFO[split()] = out[split()]; stats();
   $("msg").append(el("div", `Saved ${out.saved}. ${out.feasible === false ? "This one is impossible with these courses." : out.feasible ? "A schedule exists." : ""}`, "ok"));
-  $("request").value = ""; $("rules").textContent = ""; document.querySelectorAll(".pref").forEach(b => b.checked = false); preview();
+  $("request").value = ""; $("rules").textContent = ""; document.querySelectorAll(".pref").forEach(b => b.checked = false); $("emptyOk").checked = false; preview();
 };
 $("undo").onclick = async () => { const out = await post("/api/undo", {split: split()}); INFO[split()] = out[split()]; stats(); };
 </script></body></html>

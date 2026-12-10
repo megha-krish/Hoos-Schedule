@@ -60,6 +60,9 @@ def build_entry(state, split, payload):
         return None, f"Rule problem: {err}"
     path = os.path.join(state["data"], FILES[split])
     used = [int(i["id"][1:]) for i in read_lines(path) if i["id"][:1] == PREFIX[split] and i["id"][1:].isdigit()]
+    if not gold["rules"] and not gold["preferences"] and not payload.get("empty_ok"):
+        return None, ("No rules were added. Click '+ Add a rule' and set one for this request, "
+                      "or tick 'This request has no rules' if that is really the answer key.")
     entry = {"id": f"{PREFIX[split]}{max(used, default=0) + 1:02d}", "split": split,
              "courses": courses, "request": request, "gold": gold}
     return entry, None
@@ -70,7 +73,8 @@ def summary(state, split):
     items = read_lines(path)
     flags = [feasible(state, i) for i in items]
     return {"count": len(items), "feasible": flags.count(True), "impossible": flags.count(False),
-            "recent": [{"id": i["id"], "request": i["request"], "feasible": f}
+                "recent": [{"id": i["id"], "request": i["request"], "feasible": f,
+                        "rules": json.dumps(i["gold"]["rules"]) + (" +prefs " + ",".join(i["gold"]["preferences"]) if i["gold"]["preferences"] else "")}
                        for i, f in list(zip(items, flags))[-6:]]}
 
 
