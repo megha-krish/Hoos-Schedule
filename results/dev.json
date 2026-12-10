@@ -1,7 +1,821 @@
 [
  {
-  "id": "toy1",
-  "request": "No 8 AMs and keep Friday free of anything after 1 PM.",
+  "id": "d01",
+  "request": "No 9 AMs",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d02",
+  "request": "Start no earlier than 11",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d03",
+  "request": "I can't do anything before 9:30 on Tuesdays and Thursdays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "09:30",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:30",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d04",
+  "request": "No classes after 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d05",
+  "request": "Everything should end by noon on Wednesdays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "12:00",
+     "days": "W"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "12:00",
+      "days": "W"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d06",
+  "request": "Fridays off please",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "correct_infeasible",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d07",
+  "request": "I don't want to come in on Mondays",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "M"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d08",
+  "request": "No classes Tuesday or Thursday",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "correct_infeasible",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d09",
+  "request": "Keep Wednesdays completely free",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "W"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "W"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d10",
+  "request": "Keep my lunch hour open",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d11",
+  "request": "Keep lunch free on Mondays and Wednesdays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MW"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MW"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d12",
+  "request": "I have a job Mondays from 3 to 6",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "15:00",
+     "end": "18:00",
+     "days": "M"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "15:00",
+      "end": "18:00",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d13",
+  "request": "Block off Thursday 10 to 12 for office hours",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "10:00",
+     "end": "12:00",
+     "days": "R"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "10:00",
+      "end": "12:00",
+      "days": "R"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "R"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "false_infeasible",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d14",
+  "request": "I need to be free Friday from 1 to 3",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "13:00",
+     "end": "15:00",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "13:00",
+      "end": "15:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d15",
+  "request": "Gym every day at 5 to 6",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "17:00",
+     "end": "18:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "17:00",
+      "end": "18:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "d16",
+  "request": "Don't make me walk more than 15 minutes",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 15
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 15
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 15
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d17",
+  "request": "Max 5 minutes between buildings",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 5
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 5
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "d18",
+  "request": "Walking time between classes should be under 8 minutes",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 8
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 8
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 8
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d19",
+  "request": "I'd like to be done early",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "14:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d20",
+  "request": "Leave early on Fridays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "14:00",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d21",
+  "request": "I want to be done early on Tuesdays and Thursdays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "14:00",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d22",
+  "request": "No 8 AMs and done by 3",
   "feasible": true,
   "gold": {
    "rules": [
@@ -12,8 +826,8 @@
     },
     {
      "type": "latest_end",
-     "time": "13:00",
-     "days": "F"
+     "time": "15:00",
+     "days": "MTWRF"
     }
    ],
    "preferences": []
@@ -28,14 +842,244 @@
      },
      {
       "type": "latest_end",
-      "time": "13:00",
-      "days": "F"
+      "time": "15:00",
+      "days": "MTWRF"
      }
     ],
     "preferences": []
    },
    "keyword": {
     "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d23",
+  "request": "No 8 AMs, no Fridays, and keep lunch free",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "day_off",
+     "days": "F"
+    },
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "day_off",
+      "days": "F"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d24",
+  "request": "Nothing before 10, nothing after 4",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "16:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "16:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d25",
+  "request": "No 9 AMs and no Mondays",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "day_off",
+     "days": "M"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "day_off",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d26",
+  "request": "Done by 2 on Fridays and no 8 AMs",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "14:00",
+     "days": "F"
+    },
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "F"
+     },
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "F"
+     },
      {
       "type": "earliest_start",
       "time": "09:00",
@@ -49,13 +1093,236 @@
    "ours": "valid",
    "keyword+solver": "valid",
    "llm_parser+greedy": "valid",
-   "llm_only": "error"
+   "llm_only": "valid"
   }
  },
  {
-  "id": "toy2",
-  "request": "Fridays off, done by 11 AM.",
+  "id": "d27",
+  "request": "Mondays off, and keep lunch free",
   "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "M"
+    },
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "M"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "M"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "correct_infeasible",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d28",
+  "request": "No classes before 10 on Mondays and done by 3 on Fridays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "M"
+    },
+    {
+     "type": "latest_end",
+     "time": "15:00",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "M"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "M"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d29",
+  "request": "Tuesdays and Thursdays I work 1 to 4, and no walking over 10 minutes",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "13:00",
+     "end": "16:00",
+     "days": "TR"
+    },
+    {
+     "type": "max_walk",
+     "minutes": 10
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "13:00",
+      "end": "16:00",
+      "days": "TR"
+     },
+     {
+      "type": "max_walk",
+      "minutes": 10
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 10
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d30",
+  "request": "No 8 AMs and walks of 5 minutes or less",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "max_walk",
+     "minutes": 5
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "max_walk",
+      "minutes": 5
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "max_walk",
+      "minutes": 5
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "d31",
+  "request": "Free Fridays and done by 4 the other days",
+  "feasible": true,
   "gold": {
    "rules": [
     {
@@ -64,8 +1331,8 @@
     },
     {
      "type": "latest_end",
-     "time": "11:00",
-     "days": "MTWRF"
+     "time": "16:00",
+     "days": "MTWR"
     }
    ],
    "preferences": []
@@ -79,8 +1346,672 @@
      },
      {
       "type": "latest_end",
+      "time": "16:00",
+      "days": "MTWR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "16:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d32",
+  "request": "I'd like fewer gaps",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d33",
+  "request": "Please keep my classes close together",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d34",
+  "request": "I prefer starting late",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "later_start"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "later_start"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d35",
+  "request": "I'd rather finish early if possible",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "earlier_finish"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "earlier_finish"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d36",
+  "request": "No 8 AMs, and fewer gaps if you can",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d37",
+  "request": "No Fridays, and I like to start late",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    }
+   ],
+   "preferences": [
+    "later_start"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     }
+    ],
+    "preferences": [
+     "later_start"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d38",
+  "request": "Done by 3, ideally with few gaps",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "15:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "15:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "15:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d39",
+  "request": "Lunch free and nothing after 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d40",
+  "request": "Nothing before 11 and nothing after 1",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "13:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
       "time": "11:00",
       "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "d41",
+  "request": "No classes on Mondays, Wednesdays or Fridays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "MWF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "MWF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "d42",
+  "request": "Only Tuesdays and Thursdays",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "MWF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "MWF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d43",
+  "request": "Free on weekday mornings before 11",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d44",
+  "request": "I commute, so nothing before 10 on any day",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d45",
+  "request": "I babysit Wednesdays 3 to 6 and Fridays 3 to 6",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "15:00",
+     "end": "18:00",
+     "days": "WF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "15:00",
+      "end": "18:00",
+      "days": "WF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d46",
+  "request": "No more than 12 minutes of walking, and no 8 AMs",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 12
+    },
+    {
+     "type": "earliest_start",
+     "time": "09:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 12
+     },
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 12
+     },
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d47",
+  "request": "Wednesdays done by noon, Fridays off",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "12:00",
+     "days": "W"
+    },
+    {
+     "type": "day_off",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "12:00",
+      "days": "W"
+     },
+     {
+      "type": "day_off",
+      "days": "F"
      }
     ],
     "preferences": []
@@ -90,11 +2021,6 @@
      {
       "type": "day_off",
       "days": "F"
-     },
-     {
-      "type": "latest_end",
-      "time": "11:00",
-      "days": "MTWRF"
      }
     ],
     "preferences": []
@@ -105,6 +2031,113 @@
    "keyword+solver": "correct_infeasible",
    "llm_parser+greedy": "correct_infeasible",
    "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "d48",
+  "request": "Keep Tuesday evenings free after 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "17:00",
+     "end": "23:59",
+     "days": "T"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "17:00",
+      "end": "23:59",
+      "days": "T"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d49",
+  "request": "Just give me any schedule",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "d50",
+  "request": "No classes before 8",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "08:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "08:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "08:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
   }
  }
 ]

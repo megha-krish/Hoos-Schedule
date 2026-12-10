@@ -1,0 +1,12 @@
+Model: gemini:gemini-3.5-flash-lite  Data: data/real  Split: test
+Requests: 40 (30 feasible)
+
+Parser          all-rules-correct   precision   recall
+llm                   35/40           91.4%     92.8%
+keyword                7/40           88.9%     23.2%
+
+System                             valid  correct_infeasible           violation    false_infeasible               error
+ours                            29 (72%)            10 (25%)              0 (0%)              1 (2%)              0 (0%)
+keyword+solver                  27 (68%)              0 (0%)            13 (32%)              0 (0%)              0 (0%)
+llm_parser+greedy               25 (62%)            10 (25%)              0 (0%)             5 (12%)              0 (0%)
+llm_only                        18 (45%)             6 (15%)            10 (25%)             4 (10%)              2 (5%)

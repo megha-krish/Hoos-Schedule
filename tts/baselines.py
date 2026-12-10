@@ -40,7 +40,11 @@ def llm_only(request, domains, walk, llm):
             return "infeasible", None
         if set(picked) != set(domains):
             return "error", None
-        return "schedule", {c: next(s for s in domains[c] if s.section == str(picked[c]))
-                            for c in domains}
+        def find(course):
+            label = str(picked[course]).strip()
+            return next(s for s in domains[course]
+                        if label in (s.section, f"{course} {s.section}"))
+        return "schedule", {c: find(c) for c in domains}
+   
     except (ValueError, KeyError, TypeError, StopIteration):
         return "error", None

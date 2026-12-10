@@ -1,0 +1,1810 @@
+[
+ {
+  "id": "t01",
+  "request": "ok so I need 2100 and 2120 next sem but I am NOT waking up for anything before 10, and 8pm onwards is me time",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "20:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "20:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t02",
+  "request": "Can you fit 3100 and 3120 in so my Fridays stay totally empty? also I don't want to start before 10 or stay past 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    },
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     },
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t03",
+  "request": "taking 1110 + psyc 2700. thursdays I work all day so nothing can be on thursday",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "R"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "R"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "error"
+  }
+ },
+ {
+  "id": "t04",
+  "request": "3140, 3240, 3250. whatever times, just make it work lol",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t05",
+  "request": "need 3130 and 3100. gotta be able to eat, so nothing from noon to 1",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t06",
+  "request": "hmm 4710 and 4774... I hate sitting around between classes, so squish them together if you can",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t07",
+  "request": "Mornings and I don't get along, so nothing till 11. AI agents workshop, 4750, 4771, out by 4, and nothing on tues/thurs",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "16:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "day_off",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "16:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "day_off",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "16:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t08",
+  "request": "TTh only would be amazing for HCI (3205) and the digital wellbeing 4501, keep mon/wed/fri clear. start 11 or after and I need to be gone by 3:30",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "MWF"
+    },
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "15:30",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "MWF"
+     },
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:30",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t09",
+  "request": "schedule me 2100 and 3140, I wanna be out of there by 2pm every day",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "14:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "14:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t10",
+  "request": "evsc 3020 (with the lab) and psyc 2700 pleaseee",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t11",
+  "request": "4771, 4774, 4750. first class at 11 or later, and I have practice starting at 5 so everything needs to be over by then",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t12",
+  "request": "I'd like 2130 and 3120. Tuesdays after 3:30 I've got a club thing until 6, can't have class then. also 10am is the earliest I'll show up, and fridays need to end by 1",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "15:30",
+     "end": "18:00",
+     "days": "T"
+    },
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "13:00",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "15:30",
+      "end": "18:00",
+      "days": "T"
+     },
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "13:00",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t13",
+  "request": "signing up for 3240, 3250 and IoT. I can't have anything on fri, i'm going home every weekend",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t14",
+  "request": "intro cybersec (3710) and 4630. I refuse to take anything at 8 or 9am",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t15",
+  "request": "2130 and computer vision. if there's any wiggle room I'd love to sleep in",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "later_start"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "later_start"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t16",
+  "request": "mdst 2000 + 2120, but my tue/thu mornings are rough, don't start me before 10 on those days. I also want 5pm onwards free all week, and on those same days leave noon-1 alone",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "TR"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "TR"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t17",
+  "request": "need 1110, 2120 and psyc. my knee is busted so if two classes are back to back the walk can't be more than 6 min",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 6
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 6
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 6
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t18",
+  "request": "3100 + 3140 + psyc 2700. earliest I can start is 10, and from 5pm on I'm at work",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "17:00",
+      "end": "23:59",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t19",
+  "request": "2130 and 3100!! Fridays I wanna be finished by noon so I can drive home, and no class before 10 any day",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "12:00",
+     "days": "F"
+    },
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "12:00",
+      "days": "F"
+     },
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "t20",
+  "request": "theory of computation (3120) and AI & Humanity. on TTh hold 12-1 for lunch, and those days I'm done by 3:30",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "12:00",
+     "end": "13:00",
+     "days": "TR"
+    },
+    {
+     "type": "latest_end",
+     "time": "15:30",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "TR"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:30",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "12:00",
+      "end": "13:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "15:30",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t21",
+  "request": "2130 w/ lab plus 3140. mornings are a complete no-go for me, and I can't have anything after 5, my shift starts then",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "12:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "12:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t22",
+  "request": "4457 and hardware security. honestly any sections are fine",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t23",
+  "request": "3130 and 3140 pls. wednesdays are completely booked w/ my internship",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "W"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "W"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t24",
+  "request": "gonna take mdst 2000, 2120 and 3240. between classes that are right after each other I only want to walk like 5 min tops, and be finished by 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 5
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 5
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 5
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t25",
+  "request": "2100, 4710, adv algo. random dead time in the middle of the day is the worst, pack it tight if you can",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "error"
+  }
+ },
+ {
+  "id": "t26",
+  "request": "I've gotta take 1110 and 3240. no classes on tuesday, I'm shadowing someone all day, and my evenings from 6 on are taken",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "T"
+    },
+    {
+     "type": "latest_end",
+     "time": "18:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "T"
+     },
+     {
+      "type": "earliest_start",
+      "time": "18:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "T"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "false_infeasible",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "false_infeasible",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t27",
+  "request": "4774, 3205, psyc 2700. nothing before 11, and leave 12:30-2 open on tue/thurs for office hours I TA",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "blocked_time",
+     "start": "12:30",
+     "end": "14:00",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "12:30",
+      "end": "14:00",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "t28",
+  "request": "2100, 3120, 2120. Mondays I need to be out by 7:30 and I want zero 9 or 8 am classes",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "latest_end",
+     "time": "19:30",
+     "days": "M"
+    },
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "19:30",
+      "days": "M"
+     },
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "19:30",
+      "days": "M"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t29",
+  "request": "database systems (4750) and spec engineering. fridays have to be empty and wrap me up by 5 every day",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "F"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "F"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t30",
+  "request": "fitting 2130, evsc 3020 and HRI together. don't make me walk more than 8 minutes when one class runs straight into the next",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 8
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 8
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 8
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t31",
+  "request": "3140, 3100, and the TBD 4501 w/ Sullivan. only TTh, start 11 or later, wrapped up by 5",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "MWF"
+    },
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "MWF"
+     },
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "TR"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t32",
+  "request": "3100 and 4710. TTh I physically cannot be there until 12",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "12:00",
+     "days": "TR"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "12:00",
+      "days": "TR"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t33",
+  "request": "mdst 2000, psyc 2700, 3710. keep any back-to-back walk under 10 minutes, and no friday classes",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 10
+    },
+    {
+     "type": "day_off",
+     "days": "F"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 10
+     },
+     {
+      "type": "day_off",
+      "days": "F"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 10
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "t34",
+  "request": "4771 + 3250 + environmental intelligence. block off 11 to noon every day, that's my gym time",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "blocked_time",
+     "start": "11:00",
+     "end": "12:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "blocked_time",
+      "start": "11:00",
+      "end": "12:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t35",
+  "request": "would love 4630 and 3250 with 3240. start me at 10 or later, kick me out by 5, and leave 1-2:30 open every day",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "blocked_time",
+     "start": "13:00",
+     "end": "14:30",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "13:00",
+      "end": "14:30",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "false_infeasible"
+  }
+ },
+ {
+  "id": "t36",
+  "request": "1110, 3120, psyc 2700. nothing before 10, nothing past 5, and max 7 min walking between back to backs",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "10:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "max_walk",
+     "minutes": 7
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "max_walk",
+      "minutes": 7
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "10:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "max_walk",
+      "minutes": 7
+     }
+    ],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t37",
+  "request": "I want 2100 + IoT with a schedule that lets me sleep in as much as possible",
+  "feasible": true,
+  "gold": {
+   "rules": [],
+   "preferences": [
+    "later_start"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "09:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": [
+     "later_start"
+    ]
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ },
+ {
+  "id": "t38",
+  "request": "evsc 3020 + lab and 2120. no mondays at all (commuting), and I need to be home by 8pm any day I have class",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "day_off",
+     "days": "M"
+    },
+    {
+     "type": "latest_end",
+     "time": "20:00",
+     "days": "MTWRF"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "day_off",
+      "days": "M"
+     },
+     {
+      "type": "latest_end",
+      "time": "20:00",
+      "days": "MTWRF"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "correct_infeasible"
+  }
+ },
+ {
+  "id": "t39",
+  "request": "4774, 3100, HRI. I'm useless before 11 on any day, and wednesdays after 3 I have research",
+  "feasible": false,
+  "gold": {
+   "rules": [
+    {
+     "type": "earliest_start",
+     "time": "11:00",
+     "days": "MTWRF"
+    },
+    {
+     "type": "latest_end",
+     "time": "15:00",
+     "days": "W"
+    }
+   ],
+   "preferences": []
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "earliest_start",
+      "time": "11:00",
+      "days": "MTWRF"
+     },
+     {
+      "type": "blocked_time",
+      "start": "15:00",
+      "end": "23:59",
+      "days": "W"
+     }
+    ],
+    "preferences": []
+   },
+   "keyword": {
+    "rules": [],
+    "preferences": []
+   }
+  },
+  "outcomes": {
+   "ours": "correct_infeasible",
+   "keyword+solver": "violation",
+   "llm_parser+greedy": "correct_infeasible",
+   "llm_only": "violation"
+  }
+ },
+ {
+  "id": "t40",
+  "request": "2130, 4774, env intelligence. back-to-back walks of 5 min or less pls, and I'd like to be done by 5 on tuesdays. fewer gaps would be a nice bonus",
+  "feasible": true,
+  "gold": {
+   "rules": [
+    {
+     "type": "max_walk",
+     "minutes": 5
+    },
+    {
+     "type": "latest_end",
+     "time": "17:00",
+     "days": "T"
+    }
+   ],
+   "preferences": [
+    "fewer_gaps"
+   ]
+  },
+  "parsed": {
+   "llm": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 5
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "T"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   },
+   "keyword": {
+    "rules": [
+     {
+      "type": "max_walk",
+      "minutes": 5
+     },
+     {
+      "type": "latest_end",
+      "time": "17:00",
+      "days": "T"
+     }
+    ],
+    "preferences": [
+     "fewer_gaps"
+    ]
+   }
+  },
+  "outcomes": {
+   "ours": "valid",
+   "keyword+solver": "valid",
+   "llm_parser+greedy": "valid",
+   "llm_only": "valid"
+  }
+ }
+]
