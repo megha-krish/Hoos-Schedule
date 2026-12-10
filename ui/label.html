@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Write requests</title>
+<style>
+:root{--navy:#232d4b;--orange:#e57200;--line:#e3e5ec;--muted:#667}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--navy);background:#f7f7fa}
+header{background:var(--navy);color:#fff;padding:14px 24px;border-bottom:4px solid var(--orange)}
+header h1{margin:0;font-size:20px}
+main{display:grid;grid-template-columns:1fr 340px;gap:20px;padding:20px;max-width:1100px;margin:auto}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 8px}
+textarea,input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy)}
+textarea{width:100%;min-height:70px}
+#courses{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+#courses label{display:block}
+.rule{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.days label{margin-right:6px;font-size:13px}
+button{border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.primary{background:var(--orange);color:#fff}
+.plain{background:#eef0f7;color:var(--navy)}
+.alert{border-left:4px solid var(--orange);background:#fff5ea;padding:10px;border-radius:6px;margin:8px 0}
+.ok{border-left:4px solid #2e7d32;background:#eef7ee;padding:10px;border-radius:6px;margin:8px 0}
+pre{background:#f1f2f7;padding:8px;border-radius:8px;white-space:pre-wrap;font-size:12px}
+li{margin:3px 0;font-size:13px}
+.seg label{margin-right:12px}
+.muted{color:var(--muted);font-size:13px}
+</style></head><body>
+<header><h1>Write requests</h1></header>
+<main>
+<div>
+  <div class="card seg"><h2>Which set?</h2>
+    <label><input type="radio" name="split" value="dev" checked> Practice (dev)</label>
+    <label><input type="radio" name="split" value="test"> Final test</label>
+    <div class="muted" id="where"></div></div>
+  <div class="card"><h2>1. Courses in this request</h2>
+    <div class="muted">Ticking a course also ticks its lab or discussion.</div>
+    <div id="courses"></div></div>
+  <div class="card"><h2>2. What the student types</h2>
+    <textarea id="request" placeholder="Write it the way a student would say it"></textarea></div>
+  <div class="card"><h2>3. What the app SHOULD understand</h2>
+    <div id="rules"></div>
+    <button class="plain" id="addRule">+ Add a rule</button>
+    <h2 style="margin-top:14px">Soft wishes (nice to have, not required)</h2>
+    <label><input type="checkbox" class="pref" value="fewer_gaps"> fewer gaps</label>
+    <label><input type="checkbox" class="pref" value="later_start"> later start</label>
+    <label><input type="checkbox" class="pref" value="earlier_finish"> earlier finish</label>
+    <pre id="preview"></pre>
+    <button class="primary" id="save">Save request</button>
+    <div id="msg"></div></div>
+</div>
+<div>
+  <div class="card"><h2>Saved so far</h2><div id="stats">…</div><ul id="recent"></ul>
+    <button class="plain" id="undo">Undo last</button></div>
+  <div class="card muted">Include some requests that cannot be satisfied, some with unusual wording,
+    and some about walking. Don't open the parser files while writing test requests.</div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, text, cls) => { const e = document.createElement(t); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+let INFO = null;
+const split = () => document.querySelector('input[name=split]:checked').value;
+const DAYS = [["M","Mon"],["T","Tue"],["W","Wed"],["R","Thu"],["F","Fri"]];
+const TYPES = {earliest_start:"No class before…", latest_end:"Done by…", day_off:"Day(s) off",
+               blocked_time:"Keep this time free", max_walk:"Max walking minutes"};
+
+fetch("/api/info").then(r => r.json()).then(d => { INFO = d;
+  for (const c of d.courses) {
+    const l = el("label"), b = el("input"); b.type = "checkbox"; b.value = c.id; b.dataset.comp = JSON.stringify(c.companions);
+    b.onchange = () => { for (const x of c.companions) document.querySelector(`#courses input[value="${x}"]`).checked = b.checked; };
+    l.append(b, " " + c.id); $("courses").append(l);
+    for (const x of c.companions) { const l2 = el("label"), b2 = el("input"); b2.type = "checkbox"; b2.value = x; b2.disabled = true;
+      l2.append(b2, " ↳ " + x); l2.style.marginLeft = "18px"; l2.style.color = "#667"; $("courses").append(l2); }
+  }
+  stats(); preview(); });
+
+function stats() {
+  const s = INFO[split()]; $("where").textContent = "Saving to data/real/" + INFO.files[split()];
+  $("stats").textContent = `${s.count} saved · ${s.feasible} possible · ${s.impossible} impossible`;
+  $("recent").textContent = "";
+  for (const r of s.recent) $("recent").append(el("li", `${r.id} ${r.feasible === false ? "(impossible) " : ""}${r.request}`));
+}
+document.querySelectorAll('input[name=split]').forEach(r => r.onchange = stats);
+
+function addRule() {
+  const row = el("div", "", "rule"), type = el("select");
+  for (const k in TYPES) type.append(new Option(TYPES[k], k));
+  const t1 = el("input"); t1.type = "time"; t1.value = "09:00";
+  const t2 = el("input"); t2.type = "time"; t2.value = "17:00";
+  const n = el("input"); n.type = "number"; n.min = 0; n.value = 10; n.style.width = "70px";
+  const days = el("span", "", "days");
+  for (const [k, name] of DAYS) { const l = el("label"), b = el("input"); b.type = "checkbox"; b.value = k; l.append(b, " " + name); days.append(l); }
+  const note = el("span", "no days ticked = every day", "muted");
+  const del = el("button", "Remove", "plain"); del.onclick = () => { row.remove(); preview(); };
+  const sync = () => {
+    t1.hidden = !["earliest_start","latest_end","blocked_time"].includes(type.value);
+    t2.hidden = type.value !== "blocked_time"; n.hidden = type.value !== "max_walk";
+    days.hidden = type.value === "max_walk"; note.hidden = days.hidden || type.value === "day_off";
+    preview(); };
+  row.onchange = sync; type.onchange = sync;
+  row.append(type, t1, t2, n, days, note, del); row.get = () => {
+    const d = [...days.querySelectorAll("input:checked")].map(b => b.value).join("");
+    const r = {type: type.value};
+    if (type.value === "max_walk") { r.minutes = Number(n.value); return r; }
+    if (type.value !== "day_off") r.time = t1.value;
+    if (type.value === "blocked_time") { delete r.time; r.start = t1.value; r.end = t2.value; }
+    if (d) r.days = d; return r; };
+  $("rules").append(row); sync();
+}
+$("addRule").onclick = addRule;
+
+function payload() {
+  return {split: split(), request: $("request").value,
+    courses: [...document.querySelectorAll("#courses input:checked")].map(b => b.value),
+    rules: [...document.querySelectorAll(".rule")].map(r => r.get()),
+    preferences: [...document.querySelectorAll(".pref:checked")].map(b => b.value)};
+}
+function preview() { const p = payload(); $("preview").textContent = JSON.stringify({rules: p.rules, preferences: p.preferences}, null, 1); }
+document.addEventListener("change", preview); document.addEventListener("input", preview);
+
+async function post(url, body) { const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}); return r.json(); }
+$("save").onclick = async () => {
+  const out = await post("/api/save", payload()); $("msg").textContent = "";
+  if (out.error) return $("msg").append(el("div", out.error, "alert"));
+  INFO[split()] = out[split()]; stats();
+  $("msg").append(el("div", `Saved ${out.saved}. ${out.feasible === false ? "This one is impossible with these courses." : out.feasible ? "A schedule exists." : ""}`, "ok"));
+  $("request").value = ""; $("rules").textContent = ""; document.querySelectorAll(".pref").forEach(b => b.checked = false); preview();
+};
+$("undo").onclick = async () => { const out = await post("/api/undo", {split: split()}); INFO[split()] = out[split()]; stats(); };
+</script></body></html>
