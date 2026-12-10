@@ -14,6 +14,7 @@ omit "days" when the rule applies every day):
   {"type": "blocked_time", "start": T, "end": T, "days": D}
   {"type": "max_walk", "minutes": N}
 Soft preferences (wishes, not requirements): "fewer_gaps", "later_start", "earlier_finish".
+If the request is already covered by a hard rule, such as "done early", "leave early", or "no 8 AMs", output only that rule and leave "preferences" empty. Never add earlier_finish or later_start for those phrases.
 
 Fixed meanings: "no 8 AMs" or "nothing early" = earliest_start 09:00.
 "keep lunch free" = blocked_time 12:00 to 13:00. Do not invent rules the student did not ask for.

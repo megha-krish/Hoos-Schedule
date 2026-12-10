@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 cache/
+data/real/test.jsonl
+data/real/*.backup.csv
+data/real/walk_times.before_sym.csv
